@@ -102,7 +102,6 @@
 }
 
 .timeline-list {
-    --edge-space: 0px;
     --timeline-card-width: clamp(232px, 34vw, 360px);
     position: relative;
     display: grid;
@@ -142,13 +141,13 @@
     display: none;
 }
 
-.timeline-list::before {
+.timeline-board::before {
     content: "";
     position: absolute;
     top: calc(var(--timeline-rail-top) - 7px);
-    left: var(--edge-space);
-    right: var(--edge-space);
+    inset-inline: 0;
     height: 1px;
+    pointer-events: none;
     background:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.52) 0 2px, transparent 2px 7px),
         linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14), transparent);
@@ -258,11 +257,6 @@
 .timeline-item.is-focused {
     opacity: 1;
     filter: none;
-}
-
-.timeline-item.is-off-left {
-    opacity: 0;
-    pointer-events: none;
 }
 
 .timeline-item.is-focused .timeline-marker {

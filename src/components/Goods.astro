@@ -30,66 +30,71 @@ const goodsTiers = [
 ---
 
 <section id="goods" class="goods-section" aria-labelledby="goods-title">
-    <div class="goods-hero">
-        <h2 class="goods-title">Donation Goods</h2>
-        <p class="description">
-            All proceeds from this Donation Drive will be used for STRAY KIDS SG fan projects! <br class="line-break-lg line-break-md"/>
-            As thanks for contributing to the donation project, donors will receive gifts in accordance to their donation tier.
-        </p>
-        <p class="description">*Designs may differ slightly in final product</p>
-        <a class="link static-glitch" href="https://bit.ly/skzsgdd">Donate Here</a>
-        <hr>
-         <h3 class="goods-title">Donation Tiers</h3>
-        {goodsItems.length > 0 && (
-            <div class="goods-tiers">
-                <div class="goods-tabs" role="tablist" aria-label="Donation tiers" hidden>
+    <div class="hero goods-hero">
+        <h2 class="mix-title" id="goods-title">
+            <span class="title-ko" lang="ko" aria-hidden="true">기부굿즈</span>
+            <span class="title-en"><span>Donation Goods</span></span>
+        </h2>
+        <div class="goods-content">
+            <p class="description">
+                All proceeds from this Donation Drive will be used for  <a href="#goals" class="link">STRAY KIDS SG fan projects</a>! <br class="line-break-lg line-break-md"/>
+                As thanks for contributing to the donation project, donors will receive gifts in accordance to their donation tier.
+            </p>
+            <p class="description">*Designs may differ slightly in final product</p>
+            <a class="link-cta static-glitch" href="https://bit.ly/skzsgdd">Donate Here</a>
+            <hr>
+            <h3 class="goods-tiers-title">Donation Tiers</h3>
+            {goodsItems.length > 0 && (
+                <div class="goods-tiers">
+                    <div class="goods-tabs" role="tablist" aria-label="Donation tiers" hidden>
+                        {goodsTiers.map((tier) => (
+                            <button
+                                id={'goods-tab-' + tier.id}
+                                class="goods-tab link-cta"
+                                type="button"
+                                role="tab"
+                                aria-controls={'goods-panel-' + tier.id}
+                            >
+                                {tier.name}
+                            </button>
+                        ))}
+                    </div>
                     {goodsTiers.map((tier) => (
-                        <button
-                            id={'goods-tab-' + tier.id}
-                            class="goods-tab link"
-                            type="button"
-                            role="tab"
-                            aria-controls={'goods-panel-' + tier.id}
-                        >
-                            {tier.name}
-                        </button>
+                        <div id={'goods-panel-' + tier.id} class="goods-tier">
+                            <p class="goods-amount">Donated amount: {tier.amount}</p>
+                            <ul class="goods-list" role="list">
+                                {goodsItems.filter(({ id }) => !tier.items || tier.items.includes(id)).map((data) => (
+                                    <li class="goods-item" data-goods-id={data.id}>
+                                        <div class="goods-media">
+                                            {!data.image ? (
+                                                <span class="goods-placeholder">Photo coming soon</span>
+                                            ) : typeof data.image === 'string' ? (
+                                                <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
+                                            ) : (
+                                                <Image
+                                                    src={data.image}
+                                                    alt={data.name}
+                                                    width={720}
+                                                    widths={[240, 480, 720]}
+                                                    sizes="(max-width: 767px) 40vw, (max-width: 1023px) 27vw, 240px"
+                                                    format="webp"
+                                                />
+                                            )}
+                                        </div>
+                                        <h5>{data.name}</h5>
+                                        {data.dimensions && <p class="goods-dimensions">{data.dimensions}</p>}
+                                        {data.description && <p class="description">{data.description}</p>}
+                                        {data.link && (
+                                            <a class="link-cta static-glitch" href={data.link}>Learn more</a>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
                     ))}
                 </div>
-                {goodsTiers.map((tier) => (
-                    <div id={'goods-panel-' + tier.id} class="goods-tier">
-                        <p class="goods-amount">Donated amount: {tier.amount}</p>
-                        <ul class="goods-list" role="list">
-                            {goodsItems.filter(({ id }) => !tier.items || tier.items.includes(id)).map((data) => (
-                                <li class="goods-item" data-goods-id={data.id}>
-                                    <div class="goods-media">
-                                        {!data.image ? (
-                                            <span class="goods-placeholder">Photo coming soon</span>
-                                        ) : typeof data.image === 'string' ? (
-                                            <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
-                                        ) : (
-                                            <Image
-                                                src={data.image}
-                                                alt={data.name}
-                                                width={720}
-                                                widths={[240, 480, 720]}
-                                                sizes="(max-width: 767px) 40vw, (max-width: 1023px) 27vw, 240px"
-                                                format="webp"
-                                            />
-                                        )}
-                                    </div>
-                                    <h5>{data.name}</h5>
-                                    {data.dimensions && <p class="goods-dimensions">{data.dimensions}</p>}
-                                    {data.description && <p class="description">{data.description}</p>}
-                                    {data.link && (
-                                        <a class="link static-glitch" href={data.link}>Learn more</a>
-                                    )}
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                ))}
-            </div>
-        )}
+            )}
+        </div>
     </div>
 </section>
 

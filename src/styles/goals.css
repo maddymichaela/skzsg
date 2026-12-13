@@ -4,6 +4,14 @@
     gap: clamp(20px, 4vw, 60px);
 }
 
+.goals-countdown {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
 .goals-column {
     position: relative;
     display: grid;
@@ -56,6 +64,23 @@
     font-weight: 900;
     line-height: 0.9;
     text-transform: uppercase;
+}
+
+.goals-countdown .goals-column {
+    align-items: center;
+}
+
+.goals-countdown .goals-column::before {
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+}
+
+.goals-countdown .goals-column h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
 }
 
 /* 
@@ -114,30 +139,23 @@
     color: #fff;
 }
 
+@media (min-width: 1024px) {
+    .goals-hero .title-ko {
+        min-height: 0;
+    }
+}
+
 @media (max-width: 1023px) {
 
     .hero.goals-hero {
         grid-template-columns: 1fr;
         align-self: center;
-        gap: clamp(24px, 5vh, 64px);
+        gap: clamp(24px, 7vh, 64px);
     }
 
-    /* 
-    h2#goals-title {
-        position: relative;
-        top: auto;
-        display: flex;
-        flex-flow: column wrap;
-        width: auto;
-        align-items: baseline;
-        justify-content: center;
-        gap: 0.22em;
-        font-size: clamp(3rem, 12vw, 5.4rem);
-        line-height: 0.9;
-        text-align: center;
-    } */
-
     .goals-board {
+        justify-self: center;
+        min-width: 0;
         padding-top: 0;
     }
 
@@ -145,8 +163,8 @@
         grid-template-columns: 34px minmax(0, 1fr);
     }
 
-    .goals-column::after {
-        top: 10px;
+   .goals-column::after {
+        top: 1.5rem;
     }
 
     .goals-column::before {
@@ -156,6 +174,6 @@
     }
 
     .goals-copy {
-        padding-left: 10px;
+        padding-left: 1.5rem;
     }
 }

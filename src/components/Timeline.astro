@@ -82,7 +82,7 @@ const hasLockedTimelineItems = false;
                             {item.detail && <p class="description">{item.detail}</p>}
                             {item.link && (
                                 <a
-                                    class="link static-glitch"
+                                    class="link-cta static-glitch"
                                     data-timeline-link
                                     href={item.link}
                                     data-keep-link-after-end={String(item.keepLinkAfterEnd)}
@@ -307,11 +307,6 @@ const hasLockedTimelineItems = false;
             item.style.setProperty("--dial-copy-y", `${dialCopyY}px`);
             item.style.setProperty("--dial-scale", String(dialScale));
             item.style.setProperty("--dial-opacity", String(dialOpacity));
-
-            item.classList.toggle(
-                "is-off-left",
-                markerCenter < listRect.left + 20,
-            );
 
             if (distance < shortestDistance) {
                 shortestDistance = distance;

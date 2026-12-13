@@ -3,12 +3,24 @@
     scroll-margin-top: 3rem;
 }
 
-.goods-hero {
-    width: 100%;
+.hero.goods-hero {
+    align-items: start;
+}
+
+/* .goods-hero h2.mix-title {
+    position: static;
+}
+
+.goods-hero .title-ko {
+    min-height: 0;
+} */
+
+.goods-content {
+    min-width: 0;
     text-align: center;
 }
 
-h3.goods-title {
+.goods-tiers-title {
     text-transform: uppercase;
 }
 
@@ -23,7 +35,7 @@ h3.goods-title {
     width: min(100%, 24rem);
 }
 
-.goods-tab.link {
+.goods-tab.link-cta {
     justify-content: center;
     margin-top: 0;
     min-height: 2.75rem;
@@ -39,9 +51,9 @@ h3.goods-title {
     transition: color 160ms ease, text-decoration-color 160ms ease;
 }
 
-.goods-tab.link:hover,
-.goods-tab.link:focus-visible,
-.goods-tab.link[aria-selected="true"] {
+.goods-tab.link-cta:hover,
+.goods-tab.link-cta:focus-visible,
+.goods-tab.link-cta[aria-selected="true"] {
     color: #fff;
     text-decoration-color: currentColor;
 }
@@ -100,16 +112,16 @@ h3.goods-title {
     display: block;
     width: 100%;
     height: 100%;
-    padding: var(--goods-image-padding, 10%);
+    padding: var(--goods-image-padding, 6%);
     object-fit: contain;
 }
 
 .goods-item[data-goods-id="a6-flyer"] {
-    --goods-image-padding: 16%;
+    --goods-image-padding: 5%;
 }
 
 .goods-item[data-goods-id="pin-buttons"] {
-    --goods-image-padding: 24%;
+    --goods-image-padding: 16%;
 }
 
 .goods-placeholder {
@@ -132,16 +144,44 @@ h3.goods-title {
 }
 
 @media (min-width: 1024px) {
+    .goods-hero .title-ko {
+        white-space: nowrap;
+    }
+
+    .goods-hero .title-en {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.12em;
+        writing-mode: horizontal-tb;
+    }
+
+    .goods-hero .title-en > span {
+        writing-mode: vertical-rl;
+        white-space: nowrap;
+    }
+
+    .goods-hero .title-en > span + span {
+        margin-top: 7.45em;
+    }
+
     .goods-list {
         --goods-columns: 3;
         --goods-spacing: 0.75rem;
-        max-width: 80vw;
-        margin-inline: auto;
         row-gap: 0.75rem;
     }
 }
 
 @media (max-width: 1023px) {
+    .hero.goods-hero {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.75rem;
+    }
+
+    .goods-hero .title-ko,
+    .goods-hero .title-en {
+        max-width: 100%;
+    }
+
     .goods-list {
         --goods-columns: 3;
         --goods-spacing: 1rem;
@@ -158,7 +198,7 @@ h3.goods-title {
         --goods-spacing: 0.75rem;
     }
 
-    .goods-tab.link {
+    .goods-tab.link-cta {
         font-size: 1.25rem;
     }
 

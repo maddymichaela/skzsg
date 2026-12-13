@@ -132,7 +132,7 @@ p.description {
     color: #bcbcbc;
     font-size: clamp(0.75rem, 1.8vw, 1rem);
     font-weight: 500;
-    line-height: 1.12;
+    line-height: 1.3em;
     text-transform: initial;
 }
 
@@ -242,14 +242,6 @@ section.countdown-shell {
     margin: 0 auto;
 }
 
-section#timeline {
-    grid-template-columns: minmax(104px, 0.35fr) minmax(0, 1.5fr);
-    width: min(1232px, calc(100% - max(16px, (100% - 944px) / 2)));
-    /* margin: 0 0 0 max(18px, calc((100% - 1089px) / 2)); */
-    margin: 0 auto;
-}
-
-
 .hero {
     position: relative;
     display: grid;
@@ -261,6 +253,27 @@ section#timeline {
 }
 
 @media only screen and (min-width: 1024px) {
+    section:is(#timeline, #goods, #goals, #banner-design) {
+        grid-template-columns: minmax(104px, 0.35fr) minmax(0, 1.5fr);
+        width: min(1232px, calc(100% - max(16px, (100% - 944px) / 2)));
+        margin-inline: auto;
+    }
+
+    section > :is(.goods-hero, .goals-hero, .banner-hero) {
+        display: contents;
+    }
+
+    #goods .mix-title,
+    #goods .goods-content {
+        align-self: start;
+        justify-self: stretch;
+    }
+
+    #goals .goals-board {
+        min-width: 0;
+        justify-self: center;
+    }
+
     .title-ko {
         min-height: 656px;
     }
@@ -296,7 +309,7 @@ section#timeline {
         display: flex;
         flex-flow: column wrap;
         width: auto;
-        align-items: baseline;
+        align-items: center;
         justify-content: center;
         gap: 0.22em;
         font-size: clamp(3rem, 12vw, 5.4rem);
@@ -329,6 +342,25 @@ section#timeline {
     }
     .line-break-md {
         display: block;
+    }
+}
+
+@media (max-width: 1023px) {
+    .hero.timeline-hero {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    :is(#timeline-title, #goods-title, #goals-title, #banner-title).mix-title {
+        width: min(26rem, calc(100vw - 80px));
+        justify-self: center;
+        align-items: center;
+        text-align: left;
+    }
+
+    :is(#timeline-title, #goods-title, #goals-title, #banner-title) .title-en {
+        margin-inline-start: 1.25rem;
+        padding-inline-start: 0;
     }
 }
 
@@ -368,8 +400,16 @@ section#timeline {
 
 }
 
-
 .link {
+    color: currentColor;
+    text-decoration: underline;
+    transition: color 160ms ease;
+}
+.link:hover {
+    color: #fff;
+}
+
+.link-cta {
     display: inline-flex;
     align-items: center;
     margin-top: 32px;
@@ -383,12 +423,12 @@ section#timeline {
     text-transform: uppercase;
 }
 
-.link[hidden] {
+.link-cta[hidden] {
     display: none;
 }
 
-.link:hover,
-.link:focus-visible {
+.link-cta:hover,
+.link-cta:focus-visible {
     color: rgba(255, 255, 255, 0.68);
 }
 

@@ -9,37 +9,22 @@ if (!goalsEntry) {
 	throw new Error('Goals settings not found. Add src/content/settings/goals.json');
 }
 
-const { generalGoals, stretchGoals } = goalsEntry.data;
+const { generalGoals } = goalsEntry.data;
 ---
 
-<section id="goals" class="goals-section" style={`--goals-stroke-image: url("${strokeImage.src}")`}>
+<section id="goals" class="goals-section" aria-labelledby="goals-title" style={`--goals-stroke-image: url("${strokeImage.src}")`}>
     <div class="hero goals-hero">
         <h2 class="mix-title" id="goals-title">
             <span class="title-ko">목표</span>
             <span class="title-en">Goals</span>
         </h2>
 
-        <div class="goals-board">
-            <div class="goals-column" id="general-goals" data-step="01">
-                <div class="goals-copy">
-                    <h3>General</h3>
-                    <ul class="list">
-                        {generalGoals.map((goal) => (
-                            <li>{goal}</li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-            <div class="goals-column" id="stretch-goals" data-step="02">
-                <div class="goals-copy">
-                    <h3>Stretch</h3>
-                    <ul class="list">
-                        {stretchGoals.map((goal) => (
-                            <li>{goal}</li>
-                        ))}
-                    </ul>
-                </div>
-            </div>
-        </div>
+        <ol class="goals-board goals-countdown" id="general-goals" role="list">
+            {generalGoals.map((goal, index) => (
+                <li class="goals-column" data-step={String(index + 1).padStart(2, '0')}>
+                    <h3 class="goals-copy">{goal}</h3>
+                </li>
+            ))}
+        </ol>
     </div>
 </section>

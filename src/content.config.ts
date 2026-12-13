@@ -34,7 +34,7 @@ const goals = defineCollection({
 	loader: glob({ pattern: 'goals.json', base: './src/content/settings' }),
 	schema: z.object({
 		generalGoals: z.array(z.string()),
-		stretchGoals: z.array(z.string()),
+		stretchGoals: z.array(z.string()).default([]),
 	}),
 });
 
