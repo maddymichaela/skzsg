@@ -1,3 +1,6 @@
+html {
+    font-size: 14px;
+}
 @font-face {
     font-family: "Callifont Sharpie";
     src: url("/fonts/CallifontSharpie-Light.otf") format("opentype");
