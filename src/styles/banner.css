@@ -1,6 +1,5 @@
 .hero.banner-hero {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
 }
 
 .banner-hero h2.mix-title {
@@ -54,12 +53,21 @@
     fill-opacity: 0.5;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
     #banner-design {
         padding-inline: 1rem;
     }
 
     .banner-content {
         grid-template-columns: minmax(0, 1fr);
+    }
+    .banner-image {
+        margin: 3% 8%;
+    }
+}
+
+@media (max-width: 767px) {
+     .banner-image {
+        margin: 2% 5%;
     }
 }

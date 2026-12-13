@@ -346,6 +346,12 @@ section.countdown-shell {
 }
 
 @media (max-width: 1023px) {
+    .hero {
+        gap: clamp(24px, 7vh, 64px);
+    }
+    .hero.goods-hero {
+        gap: clamp(24px, 3vh, 64px);
+    }
     .hero.timeline-hero {
         width: 100%;
         grid-template-columns: minmax(0, 1fr);

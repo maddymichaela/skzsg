@@ -150,7 +150,6 @@
     .hero.goals-hero {
         grid-template-columns: 1fr;
         align-self: center;
-        gap: clamp(24px, 7vh, 64px);
     }
 
     .goals-board {

@@ -32,6 +32,10 @@ img.logo {
     display: block;
 }
 
+.nav-controls {
+    position: relative;
+}
+
 button.burger {
     display: flex;
     align-items: center;
@@ -75,12 +79,12 @@ button.burger.is-open .burger-icon-bottom {
 .nav-menu {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    align-items: flex-end;
+    gap: 0.5rem;
     position: absolute;
-    top: 80px;
-    left: 0;
+    top: calc(100% + 16px);
     right: 0;
-    padding: 24px 16px 24px;
+    width: min(240px, calc(100vw - 48px));
     opacity: 0;
     transform: translateY(-8px);
     pointer-events: none;
@@ -105,30 +109,9 @@ button.burger.is-open .burger-icon-bottom {
 }
 
 
-@media (min-width: 768px) {
-    .nav-menu {
-        left: auto;
-        right: 8px;
-        width: min(240px, calc(100vw - 48px));
-        padding: 16px 24px;
-        border-radius: 16px;
-        transform: translateY(-50%) translateX(16px);
-        align-items: flex-end;
-        padding-top: 8%;
-    }
-
-    .site-nav.is-open .nav-menu {
-        transform: translateY(-50%) translateX(0);
-    }
-}
-
 @media only screen and (max-width: 1023px) {
     .nav-link {
         font-size: 1.5rem;
-    }
-
-    .nav-menu {
-        padding-top: 12%;
     }
 
     .site-nav {
@@ -137,11 +120,6 @@ button.burger.is-open .burger-icon-bottom {
 }
 
 @media (max-width: 767px) {
-
-    .nav-menu {
-        top: 62%;
-        padding-top: 2%;
-    }
 
     .site-nav {
         padding: 0 16px;

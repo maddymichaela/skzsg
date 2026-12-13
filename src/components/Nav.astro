@@ -8,7 +8,7 @@ const menuItems = [
     { label: "Timeline", href: "#timeline" },
     { label: 'Goods', href: '#goods' },
     { label: "Goals", href: "#goals" },
-    { label: "Banner Design", href: "#banner-design" },
+    { label: "Banners", href: "#banner-design" },
 ];
 ---
 
@@ -17,40 +17,42 @@ const menuItems = [
         <img src={logo.src} alt="Stray Kids SG" class="logo" />
     </a>
 
-    <button
-        class="burger"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="site-nav-menu"
-    >
-        <span class="burger-icon-stack" aria-hidden="true">
-            <img
-                src={strokeIcon.src}
-                alt=""
-                class="burger-icon burger-icon-top"
-            />
-            <img
-                src={strokeIcon.src}
-                alt=""
-                class="burger-icon burger-icon-middle"
-            />
-            <img
-                src={strokeIcon.src}
-                alt=""
-                class="burger-icon burger-icon-bottom"
-            />
-        </span>
-    </button>
+    <div class="nav-controls">
+        <button
+            class="burger"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="site-nav-menu"
+        >
+            <span class="burger-icon-stack" aria-hidden="true">
+                <img
+                    src={strokeIcon.src}
+                    alt=""
+                    class="burger-icon burger-icon-top"
+                />
+                <img
+                    src={strokeIcon.src}
+                    alt=""
+                    class="burger-icon burger-icon-middle"
+                />
+                <img
+                    src={strokeIcon.src}
+                    alt=""
+                    class="burger-icon burger-icon-bottom"
+                />
+            </span>
+        </button>
 
-    <div class="nav-menu" id="site-nav-menu" aria-label="Site navigation">
-        {
-            menuItems.map((item) => (
-                <a href={item.href} class="nav-link static-glitch">
-                    {item.label}
-                </a>
-            ))
-        }
+        <div class="nav-menu" id="site-nav-menu" aria-label="Site navigation">
+            {
+                menuItems.map((item) => (
+                    <a href={item.href} class="nav-link static-glitch">
+                        {item.label}
+                    </a>
+                ))
+            }
+        </div>
     </div>
 </nav>
 
