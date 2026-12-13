@@ -168,6 +168,7 @@
         --goods-columns: 3;
         --goods-spacing: 0.75rem;
         row-gap: 0.75rem;
+        margin-top: 1.5rem;
     }
 }
 

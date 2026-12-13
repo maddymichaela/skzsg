@@ -62,6 +62,11 @@ const goodsTiers = [
                     {goodsTiers.map((tier) => (
                         <div id={'goods-panel-' + tier.id} class="goods-tier">
                             <p class="goods-amount">Donated amount: {tier.amount}</p>
+                            <p class="description">
+                                Additionally, all donors will be able to submit a handwritten message for the RUN IT SG VCR <br class="line-break-lg line-break-md">
+                                and a one liner message for the RUN IT SG message book*.<br>
+* Subject to vetting and minor edits from admins.
+                            </p>
                             <ul class="goods-list" role="list">
                                 {goodsItems.filter(({ id }) => !tier.items || tier.items.includes(id)).map((data) => (
                                     <li class="goods-item" data-goods-id={data.id}>
