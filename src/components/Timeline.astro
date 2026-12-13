@@ -79,10 +79,11 @@ const hasLockedTimelineItems = false;
                                 <p class="timeline-time">{item.dateLabel}</p>
                             )}
                             <h3>{item.title}</h3>
-                            {item.detail && <p>{item.detail}</p>}
+                            {item.detail && <p class="description">{item.detail}</p>}
                             {item.link && (
                                 <a
-                                    class="timeline-link static-glitch"
+                                    class="link static-glitch"
+                                    data-timeline-link
                                     href={item.link}
                                     data-keep-link-after-end={String(item.keepLinkAfterEnd)}
                                     hidden={!item.keepLinkAfterEnd && isTimelineEntryPast(item.endDate, now)}
@@ -162,7 +163,7 @@ const hasLockedTimelineItems = false;
 
             item.classList.toggle("is-past", isPast);
 
-            const link = item.querySelector(".timeline-link");
+            const link = item.querySelector("[data-timeline-link]");
 
             if (link instanceof HTMLElement) {
                 link.hidden = isPast && link.dataset.keepLinkAfterEnd !== "true";
@@ -629,7 +630,7 @@ const hasLockedTimelineItems = false;
             if (!(item instanceof HTMLElement)) return;
             if (
                 event.target instanceof Element &&
-                event.target.closest(".timeline-link")
+                event.target.closest("[data-timeline-link]")
             )
                 return;
 
@@ -661,7 +662,7 @@ const hasLockedTimelineItems = false;
             if (
                 event.button !== 0 ||
                 (event.target instanceof Element &&
-                    event.target.closest(".timeline-link, .timeline-zone"))
+                    event.target.closest("[data-timeline-link], .timeline-zone"))
             )
                 return;
 
@@ -692,7 +693,7 @@ const hasLockedTimelineItems = false;
                 if (
                     event.touches.length !== 1 ||
                     (event.target instanceof Element &&
-                        event.target.closest(".timeline-link, .timeline-zone"))
+                        event.target.closest("[data-timeline-link], .timeline-zone"))
                 )
                     return;
 

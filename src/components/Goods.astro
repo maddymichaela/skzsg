@@ -19,42 +19,124 @@ function resolveImage(path?: string) {
 const goodsItems = (await getCollection('goods'))
     .filter(({ data }) => data.available)
     .sort((a, b) => a.data.order - b.data.order)
-    .map(({ data }) => ({ ...data, image: resolveImage(data.image) }));
+    .map(({ id, data }) => ({ ...data, id, image: resolveImage(data.image) }));
+
+const thisTierItems = ['polaroid-prints', 'photocards', 'a6-flyer', 'ticket-holder', 'pin-buttons', 'tin-case'];
+const goodsTiers = [
+    { id: 'this', name: 'This tier', amount: '$10 - $19.99', items: thisTierItems },
+    { id: 'and', name: '& tier', amount: '$20 - $49.99', items: [...thisTierItems, 'drawstring-pouch'] },
+    { id: 'that', name: 'That tier', amount: '> $50', items: null },
+];
 ---
 
 <section id="goods" class="goods-section" aria-labelledby="goods-title">
     <div class="goods-hero">
-        <h2 id="goods-title">Goods</h2>
-        <p class="goods-note">Designs may differ slightly in final product</p>
+        <h2 class="goods-title">Donation Goods</h2>
+        <p class="description">
+            All proceeds from this Donation Drive will be used for STRAY KIDS SG fan projects! <br class="line-break-lg line-break-md"/>
+            As thanks for contributing to the donation project, donors will receive gifts in accordance to their donation tier.
+        </p>
+        <p class="description">*Designs may differ slightly in final product</p>
+        <a class="link static-glitch" href="https://bit.ly/skzsgdd">Donate Here</a>
+        <hr>
+         <h3 class="goods-title">Donation Tiers</h3>
         {goodsItems.length > 0 && (
-            <ul class="goods-list" role="list">
-                {goodsItems.map((data) => (
-                    <li class="goods-item">
-                        <div class="goods-media">
-                            {!data.image ? (
-                                <span class="goods-placeholder">Photo coming soon</span>
-                            ) : typeof data.image === 'string' ? (
-                                <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
-                            ) : (
-                                <Image
-                                    src={data.image}
-                                    alt={data.name}
-                                    width={720}
-                                    widths={[240, 480, 720]}
-                                    sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 282px"
-                                    format="webp"
-                                />
-                            )}
-                        </div>
-                        <h3>{data.name}</h3>
-                        {data.dimensions && <p class="goods-dimensions">{data.dimensions}</p>}
-                        {data.description && <p>{data.description}</p>}
-                        {data.link && (
-                            <a class="static-glitch" href={data.link}>Learn more</a>
-                        )}
-                    </li>
+            <div class="goods-tiers">
+                <div class="goods-tabs" role="tablist" aria-label="Donation tiers" hidden>
+                    {goodsTiers.map((tier) => (
+                        <button
+                            id={'goods-tab-' + tier.id}
+                            class="goods-tab link"
+                            type="button"
+                            role="tab"
+                            aria-controls={'goods-panel-' + tier.id}
+                        >
+                            {tier.name}
+                        </button>
+                    ))}
+                </div>
+                {goodsTiers.map((tier) => (
+                    <div id={'goods-panel-' + tier.id} class="goods-tier">
+                        <p class="goods-amount">Donated amount: {tier.amount}</p>
+                        <ul class="goods-list" role="list">
+                            {goodsItems.filter(({ id }) => !tier.items || tier.items.includes(id)).map((data) => (
+                                <li class="goods-item" data-goods-id={data.id}>
+                                    <div class="goods-media">
+                                        {!data.image ? (
+                                            <span class="goods-placeholder">Photo coming soon</span>
+                                        ) : typeof data.image === 'string' ? (
+                                            <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
+                                        ) : (
+                                            <Image
+                                                src={data.image}
+                                                alt={data.name}
+                                                width={720}
+                                                widths={[240, 480, 720]}
+                                                sizes="(max-width: 767px) 40vw, (max-width: 1023px) 27vw, 240px"
+                                                format="webp"
+                                            />
+                                        )}
+                                    </div>
+                                    <h5>{data.name}</h5>
+                                    {data.dimensions && <p class="goods-dimensions">{data.dimensions}</p>}
+                                    {data.description && <p class="description">{data.description}</p>}
+                                    {data.link && (
+                                        <a class="link static-glitch" href={data.link}>Learn more</a>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 ))}
-            </ul>
+            </div>
         )}
     </div>
 </section>
+
+<script>
+    const tablist = document.querySelector<HTMLElement>('#goods .goods-tabs');
+    const tabs = Array.from(tablist?.querySelectorAll<HTMLButtonElement>('.goods-tab') ?? []);
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+
+    function selectTab(index: number) {
+        tabs.forEach((tab, tabIndex) => {
+            const active = index === tabIndex;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            const panel = panels[tabIndex];
+            if (panel) {
+                panel.hidden = !active;
+            }
+        });
+    }
+
+    if (tablist && tabs.length && panels.every((panel) => panel !== null)) {
+        panels.forEach((panel, index) => {
+            if (panel) {
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', tabs[index].id);
+                panel.tabIndex = 0;
+            }
+        });
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectTab(index));
+            tab.addEventListener('keydown', (event) => {
+                let next: number;
+                switch (event.key) {
+                    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
+                    case 'ArrowRight': next = (index + 1) % tabs.length; break;
+                    case 'Home': next = 0; break;
+                    case 'End': next = tabs.length - 1; break;
+                    default: return;
+                }
+                event.preventDefault();
+                selectTab(next);
+                tabs[next].focus();
+            });
+        });
+
+        selectTab(0);
+        tablist.hidden = false;
+    }
+</script>
