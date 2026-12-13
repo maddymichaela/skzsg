@@ -129,7 +129,7 @@ h2.mix-title {
 
 p.description {
     /* color: rgba(255, 255, 255, 0.58); */
-    color: #bcbcbc;
+    color: #c9c9c9;
     font-size: clamp(0.75rem, 1.8vw, 1rem);
     font-weight: 500;
     line-height: 1.3em;
