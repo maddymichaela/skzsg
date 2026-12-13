@@ -418,9 +418,9 @@ section.countdown-shell {
 .link-cta {
     display: inline-flex;
     align-items: center;
-    margin-top: 32px;
+    margin-top: 2rem;
     color: #fff;
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 900;
     line-height: 1;
     text-decoration: underline;

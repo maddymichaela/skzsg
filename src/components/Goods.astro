@@ -41,7 +41,10 @@ const goodsTiers = [
                 As thanks for contributing to the donation project, donors will receive gifts in accordance to their donation tier.
             </p>
             <p class="description">*Designs may differ slightly in final product</p>
-            <a class="link-cta static-glitch" href="https://bit.ly/skzsgdd">Donate Here</a>
+            <a class="link-cta static-glitch" target="_blank" rel="nofollow" href="https://bit.ly/skzsgdd">Donate Here</a>
+            <p class="description">
+                from now until 30 January 2027, 3:25PM
+            </p>
             <hr>
             <h3 class="goods-tiers-title">Donation Tiers</h3>
             {goodsItems.length > 0 && (
@@ -67,6 +70,7 @@ const goodsTiers = [
                                 and a one liner message for the RUN IT SG message book*.<br>
 * Subject to vetting and minor edits from admins.
                             </p>
+                            
                             <ul class="goods-list" role="list">
                                 {goodsItems.filter(({ id }) => !tier.items || tier.items.includes(id)).map((data) => (
                                     <li class="goods-item" data-goods-id={data.id}>
