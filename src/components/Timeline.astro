@@ -3,13 +3,14 @@ import "../styles/timeline.css";
 import storkImage from "../assets/stork.png";
 import brushDotImage from "../assets/brush_dot.png";
 import { getCollection } from "astro:content";
-import { isTimelineEntryVisible } from "../lib/timeline-visibility.js";
+import { isTimelineEntryPast } from "../lib/timeline-visibility.js";
 
 const timelineEntries = (await getCollection("timeline")).sort(
     (a, b) => a.data.order - b.data.order,
 );
 
 const timelineItems = timelineEntries.map((entry) => entry.data);
+const now = Date.now();
 
 const hasLockedTimelineItems = false;
 ---
@@ -83,6 +84,8 @@ const hasLockedTimelineItems = false;
                                 <a
                                     class="timeline-link static-glitch"
                                     href={item.link}
+                                    data-keep-link-after-end={String(item.keepLinkAfterEnd)}
+                                    hidden={!item.keepLinkAfterEnd && isTimelineEntryPast(item.endDate, now)}
                                 >
                                     {item.linkLabel ?? "Learn more"}
                                 </a>
@@ -107,6 +110,8 @@ const hasLockedTimelineItems = false;
 </section>
 
 <script>
+    import { isTimelineEntryPast } from "../lib/timeline-visibility.js";
+
     const timelineList = document.querySelector("[data-timeline-list]");
     const timelineBoard = document.querySelector("[data-timeline-board]");
     const stork = timelineBoard?.querySelector(".timeline-stork");
@@ -150,20 +155,17 @@ const hasLockedTimelineItems = false;
     };
 
     const updatePastTimelineItems = () => {
-        const now = new Date();
+        const now = Date.now();
 
         getVisibleTimelineItems().forEach((item) => {
-            const endDate = new Date(item.dataset.endDate ?? "");
-            const isPast =
-                !Number.isNaN(endDate.getTime()) &&
-                endDate.getTime() < now.getTime();
+            const isPast = isTimelineEntryPast(item.dataset.endDate, now);
 
             item.classList.toggle("is-past", isPast);
 
             const link = item.querySelector(".timeline-link");
 
             if (link instanceof HTMLElement) {
-                link.hidden = isPast;
+                link.hidden = isPast && link.dataset.keepLinkAfterEnd !== "true";
             }
         });
     };

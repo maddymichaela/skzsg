@@ -9,6 +9,13 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
+    <script>
+      window.CMS_MANUAL_INIT = true;
+    </script>
     <script src="https://unpkg.com/decap-cms@^3.1.2/dist/decap-cms.js"></script>
+    <script>
+      const isStaging = window.location.hostname === 'staging--skzsg.netlify.app';
+      window.CMS.init(isStaging ? { config: { backend: { branch: 'staging' } } } : {});
+    </script>
   </body>
 </html>

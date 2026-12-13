@@ -48,6 +48,7 @@ const timeline = defineCollection({
 		detail: z.string().optional(),
 		link: z.string().optional(),
 		linkLabel: z.string().optional(),
+		keepLinkAfterEnd: z.boolean().default(false),
 		order: z.number(),
 	}),
 });
@@ -57,8 +58,10 @@ const goods = defineCollection({
 	schema: z.object({
 		name: z.string(),
 		image: z.string().optional(),
+		dimensions: z.string().optional(),
 		description: z.string().optional(),
 		link: z.string().optional(),
+		order: z.number().int().min(1).default(1),
 		available: z.boolean().default(true),
 	}),
 });

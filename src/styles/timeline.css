@@ -292,10 +292,6 @@
     pointer-events: none;
 }
 
-.timeline-item.is-past .timeline-link {
-    display: none;
-}
-
 .timeline-item.is-focused .timeline-marker {
     filter: none;
 }

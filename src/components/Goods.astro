@@ -1,56 +1,56 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import '../styles/goods.css';
 
-const goodsItems = (await getCollection('goods')).filter((item) => item.data.available);
+const goodsImages = import.meta.glob<ImageMetadata>('/src/assets/goods/*.{png,jpg,jpeg,webp,avif,gif,svg,bmp,tif,tiff}', {
+    eager: true,
+    import: 'default',
+});
+const goodsImagePath = '../../assets/goods/';
+
+function resolveImage(path?: string) {
+    return path?.startsWith(goodsImagePath)
+        ? goodsImages['/src/assets/goods/' + path.slice(goodsImagePath.length)]
+        : path;
+}
+
+const goodsItems = (await getCollection('goods'))
+    .filter(({ data }) => data.available)
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(({ data }) => ({ ...data, image: resolveImage(data.image) }));
 ---
 
-<style>
-    .goods-hero {
-        text-align: center;
-    }
-
-    .goods-list {
-        display: grid;
-        gap: 1.5rem;
-        list-style: none;
-        margin: 2rem auto 0;
-        max-width: 48rem;
-        padding: 0;
-    }
-
-    .goods-item {
-        display: grid;
-        gap: 0.75rem;
-    }
-
-    .goods-item img {
-        border-radius: 0.5rem;
-        max-width: 100%;
-    }
-
-    @media (max-width: 700px) {
-
-        .timeline-hero {
-            margin-bottom: 48px;
-        }
-    }
-</style>
-<section id="goods" class="goods-section">
+<section id="goods" class="goods-section" aria-labelledby="goods-title">
     <div class="goods-hero">
         <h2 id="goods-title">Goods</h2>
-        {goodsItems.length === 0 ? (
-            <p>Coming Soon</p>
-        ) : (
-            <ul class="goods-list">
-                {goodsItems.map((item) => (
+        <p class="goods-note">Designs may differ slightly in final product</p>
+        {goodsItems.length > 0 && (
+            <ul class="goods-list" role="list">
+                {goodsItems.map((data) => (
                     <li class="goods-item">
-                        {item.data.image && (
-                            <img src={item.data.image} alt={item.data.name} loading="lazy" />
-                        )}
-                        <h3>{item.data.name}</h3>
-                        {item.data.description && <p>{item.data.description}</p>}
-                        {item.data.link && (
-                            <a class="static-glitch" href={item.data.link}>Learn more</a>
+                        <div class="goods-media">
+                            {!data.image ? (
+                                <span class="goods-placeholder">Photo coming soon</span>
+                            ) : typeof data.image === 'string' ? (
+                                <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
+                            ) : (
+                                <Image
+                                    src={data.image}
+                                    alt={data.name}
+                                    width={720}
+                                    widths={[240, 480, 720]}
+                                    sizes="(max-width: 767px) 50vw, (max-width: 1023px) 33vw, 282px"
+                                    format="webp"
+                                />
+                            )}
+                        </div>
+                        <h3>{data.name}</h3>
+                        {data.dimensions && <p class="goods-dimensions">{data.dimensions}</p>}
+                        {data.description && <p>{data.description}</p>}
+                        {data.link && (
+                            <a class="static-glitch" href={data.link}>Learn more</a>
                         )}
                     </li>
                 ))}

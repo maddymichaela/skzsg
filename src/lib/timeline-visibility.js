@@ -8,3 +8,6 @@ export const isTimelineEntryVisible = (item, index, now = Date.now()) => {
     const startTime = getTimelineTime(item.startDate);
     return index === 0 || Number.isNaN(startTime) || startTime <= now;
 };
+
+export const isTimelineEntryPast = (endDate, now = Date.now()) =>
+    getTimelineTime(endDate) < now;
