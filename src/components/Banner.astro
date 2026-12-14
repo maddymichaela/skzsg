@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import dayOne from '../assets/banners/banner-day-1.jpg';
+import dayTwo from '../assets/banners/banner-day-2.jpg';
+import '../styles/banner.css';
+
+const banners = [
+    { day: 1, date: '6 March 2027', image: dayOne },
+    { day: 2, date: '7 March 2027', image: dayTwo },
+].map((banner) => ({ ...banner, watermarkId: 'banner-watermark-' + banner.day }));
+---
+
+<section id="banner-design" class="banner-section" aria-labelledby="banner-title">
+    <div class="hero banner-hero">
+        <h2 class="mix-title" id="banner-title">
+            <span class="title-ko" lang="ko" aria-hidden="true">배너</span>
+            <span class="title-en">Banners</span>
+        </h2>
+
+         <div>
+
+        <div class="banner-content">
+            {banners.map(({ day, date, image }) => (
+                <div class="banner-day">
+                    <h3>Day {day} ({date})</h3>
+                    <div class="banner-image">
+                        <Image
+                            src={image}
+                            alt={`Concert banner design for Day ${day}`}
+                            width={1200}
+                            widths={[480, 800, 1200, 1800]}
+                            sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1023px) calc((100vw - 108px) / 2), 450px"
+                            format="webp"
+                        />
+                    </div>
+                </div>
+            ))}
+        </div>
+            <p class="description">
+            * Watermarks will be removed in final print
+            </p>
+        </div>
+            
+    </div>
+</section>

@@ -3,13 +3,14 @@ import "../styles/timeline.css";
 import storkImage from "../assets/stork.png";
 import brushDotImage from "../assets/brush_dot.png";
 import { getCollection } from "astro:content";
-import { isTimelineEntryVisible } from "../lib/timeline-visibility.js";
+import { isTimelineEntryPast } from "../lib/timeline-visibility.js";
 
 const timelineEntries = (await getCollection("timeline")).sort(
     (a, b) => a.data.order - b.data.order,
 );
 
 const timelineItems = timelineEntries.map((entry) => entry.data);
+const now = Date.now();
 
 const hasLockedTimelineItems = false;
 ---
@@ -78,11 +79,16 @@ const hasLockedTimelineItems = false;
                                 <p class="timeline-time">{item.dateLabel}</p>
                             )}
                             <h3>{item.title}</h3>
-                            {item.detail && <p>{item.detail}</p>}
+                            {item.detail && <p class="description">{item.detail}</p>}
                             {item.link && (
                                 <a
-                                    class="timeline-link static-glitch"
+                                    target="_blank"
+                                    rel="nofollow noopener"
+                                    class="link-cta static-glitch"
+                                    data-timeline-link
                                     href={item.link}
+                                    data-keep-link-after-end={String(item.keepLinkAfterEnd)}
+                                    hidden={!item.keepLinkAfterEnd && isTimelineEntryPast(item.endDate, now)}
                                 >
                                     {item.linkLabel ?? "Learn more"}
                                 </a>
@@ -107,10 +113,12 @@ const hasLockedTimelineItems = false;
 </section>
 
 <script>
+    import { isTimelineEntryPast } from "../lib/timeline-visibility.js";
+
     const timelineList = document.querySelector("[data-timeline-list]");
     const timelineBoard = document.querySelector("[data-timeline-board]");
-    const stork = timelineBoard?.querySelector(".timeline-stork");
-    const timelineItems = document.querySelectorAll(".timeline-item");
+    const stork = timelineBoard?.querySelector<HTMLImageElement>(".timeline-stork");
+    const timelineItems = document.querySelectorAll<HTMLLIElement>(".timeline-item");
     const placeholderItem = document.querySelector(
         "[data-timeline-placeholder]",
     );
@@ -122,7 +130,7 @@ const hasLockedTimelineItems = false;
         "(prefers-reduced-motion: reduce)",
     ).matches;
     let focusedIndex = 0;
-    let targetItem = null;
+    let targetItem: HTMLElement | null = null;
     let targetResetTimer = 0;
     let flightResetTimer = 0;
     let scrollSettleTimer = 0;
@@ -130,7 +138,8 @@ const hasLockedTimelineItems = false;
     let lastScrollLeft = 0;
     let flightStartScrollLeft = 0;
     let flightTargetScrollLeft = 0;
-    let dragPointerId = null;
+    type DragId = number | "touch";
+    let dragPointerId: DragId | null = null;
     let dragStartX = 0;
     let dragCurrentX = 0;
     let dragStartIndex = 0;
@@ -150,20 +159,17 @@ const hasLockedTimelineItems = false;
     };
 
     const updatePastTimelineItems = () => {
-        const now = new Date();
+        const now = Date.now();
 
         getVisibleTimelineItems().forEach((item) => {
-            const endDate = new Date(item.dataset.endDate ?? "");
-            const isPast =
-                !Number.isNaN(endDate.getTime()) &&
-                endDate.getTime() < now.getTime();
+            const isPast = isTimelineEntryPast(item.dataset.endDate, now);
 
             item.classList.toggle("is-past", isPast);
 
-            const link = item.querySelector(".timeline-link");
+            const link = item.querySelector("[data-timeline-link]");
 
             if (link instanceof HTMLElement) {
-                link.hidden = isPast;
+                link.hidden = isPast && link.dataset.keepLinkAfterEnd !== "true";
             }
         });
     };
@@ -194,7 +200,7 @@ const hasLockedTimelineItems = false;
         updatePastTimelineItems();
     };
 
-    const getTimelineItemScrollLeft = (item) => {
+    const getTimelineItemScrollLeft = (item: HTMLElement) => {
         if (
             !(timelineList instanceof HTMLElement) ||
             !(item instanceof HTMLElement)
@@ -278,13 +284,13 @@ const hasLockedTimelineItems = false;
         const listRect = timelineList.getBoundingClientRect();
         const boardRect = timelineBoard.getBoundingClientRect();
         const centerX = listRect.left + listRect.width / 2;
-        let focusedItem = null;
-        let focusedMarker = null;
+        let focusedItem: HTMLLIElement | null = null;
+        let focusedMarker: HTMLElement | null = null;
         let shortestDistance = Number.POSITIVE_INFINITY;
 
-        getVisibleTimelineItems().forEach((item) => {
+        for (const item of getVisibleTimelineItems()) {
             const marker = item.querySelector(".timeline-marker");
-            if (!(marker instanceof HTMLElement)) return;
+            if (!(marker instanceof HTMLElement)) continue;
 
             const markerRect = marker.getBoundingClientRect();
             const markerCenter = markerRect.left + markerRect.width / 2;
@@ -305,17 +311,12 @@ const hasLockedTimelineItems = false;
             item.style.setProperty("--dial-scale", String(dialScale));
             item.style.setProperty("--dial-opacity", String(dialOpacity));
 
-            item.classList.toggle(
-                "is-off-left",
-                markerCenter < listRect.left + 20,
-            );
-
             if (distance < shortestDistance) {
                 shortestDistance = distance;
                 focusedItem = item;
                 focusedMarker = marker;
             }
-        });
+        }
 
         timelineItems.forEach((item) => {
             if (item instanceof HTMLElement) {
@@ -372,10 +373,11 @@ const hasLockedTimelineItems = false;
         }
     };
 
-    const getStartTime = (item) =>
+    const getStartTime = (item: HTMLElement) =>
         new Date(item.dataset.startDate ?? "").getTime();
 
-    const getEndTime = (item) => new Date(item.dataset.endDate ?? "").getTime();
+    const getEndTime = (item: HTMLElement) =>
+        new Date(item.dataset.endDate ?? "").getTime();
 
     const getUpcomingItem = () => {
         const now = new Date().getTime();
@@ -433,7 +435,7 @@ const hasLockedTimelineItems = false;
     };
 
     const playStorkFlight = (
-        direction,
+        direction: number,
         duration = 260,
         useClassLift = true,
     ) => {
@@ -457,7 +459,7 @@ const hasLockedTimelineItems = false;
         }, duration);
     };
 
-    const scrollToTimelineItem = (item, direction = 0) => {
+    const scrollToTimelineItem = (item: HTMLElement | undefined, direction = 0) => {
         if (
             !(timelineList instanceof HTMLElement) ||
             !(item instanceof HTMLElement)
@@ -488,7 +490,7 @@ const hasLockedTimelineItems = false;
         }, 520);
     };
 
-    const scrollByDirection = (direction) => {
+    const scrollByDirection = (direction: number) => {
         const visibleItems = getVisibleTimelineItems();
         const nextIndex = Math.max(
             0,
@@ -530,7 +532,7 @@ const hasLockedTimelineItems = false;
         }
     };
 
-    const startTimelineDrag = (id, clientX) => {
+    const startTimelineDrag = (id: DragId, clientX: number) => {
         if (!(timelineList instanceof HTMLElement)) return;
 
         dragPointerId = id;
@@ -543,7 +545,7 @@ const hasLockedTimelineItems = false;
         window.clearTimeout(targetResetTimer);
     };
 
-    const moveTimelineDrag = (id, clientX) => {
+    const moveTimelineDrag = (id: DragId, clientX: number) => {
         if (!(timelineList instanceof HTMLElement) || dragPointerId !== id)
             return false;
 
@@ -607,15 +609,18 @@ const hasLockedTimelineItems = false;
         }
     };
 
-    const stopTimelinePointerDrag = (event) => {
+    const stopTimelinePointerDrag = (event: PointerEvent) => {
         if (
             !(timelineList instanceof HTMLElement) ||
             dragPointerId !== event.pointerId
         )
             return;
 
-        if (event.currentTarget instanceof HTMLElement) {
-            event.currentTarget.releasePointerCapture?.(event.pointerId);
+        if (
+            event.currentTarget instanceof HTMLElement &&
+            event.currentTarget.hasPointerCapture(event.pointerId)
+        ) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
         }
         finishTimelineDrag();
     };
@@ -627,7 +632,7 @@ const hasLockedTimelineItems = false;
             if (!(item instanceof HTMLElement)) return;
             if (
                 event.target instanceof Element &&
-                event.target.closest(".timeline-link")
+                event.target.closest("[data-timeline-link]")
             )
                 return;
 
@@ -659,7 +664,7 @@ const hasLockedTimelineItems = false;
             if (
                 event.button !== 0 ||
                 (event.target instanceof Element &&
-                    event.target.closest(".timeline-link, .timeline-zone"))
+                    event.target.closest("[data-timeline-link], .timeline-zone"))
             )
                 return;
 
@@ -690,7 +695,7 @@ const hasLockedTimelineItems = false;
                 if (
                     event.touches.length !== 1 ||
                     (event.target instanceof Element &&
-                        event.target.closest(".timeline-link, .timeline-zone"))
+                        event.target.closest("[data-timeline-link], .timeline-zone"))
                 )
                     return;
 

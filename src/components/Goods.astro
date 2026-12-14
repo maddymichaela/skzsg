@@ -1,60 +1,156 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
+import '../styles/goods.css';
 
-const goodsItems = (await getCollection('goods')).filter((item) => item.data.available);
+const goodsImages = import.meta.glob<ImageMetadata>('/src/assets/goods/*.{png,jpg,jpeg,webp,avif,gif,svg,bmp,tif,tiff}', {
+    eager: true,
+    import: 'default',
+});
+const goodsImagePath = '../../assets/goods/';
+
+function resolveImage(path?: string) {
+    return path?.startsWith(goodsImagePath)
+        ? goodsImages['/src/assets/goods/' + path.slice(goodsImagePath.length)]
+        : path;
+}
+
+const goodsItems = (await getCollection('goods'))
+    .filter(({ data }) => data.available)
+    .sort((a, b) => a.data.order - b.data.order)
+    .map(({ id, data }) => ({ ...data, id, image: resolveImage(data.image) }));
+
+const thisTierItems = ['polaroid-prints', 'photocards', 'a6-flyer', 'ticket-holder', 'pin-buttons', 'tin-case'];
+const goodsTiers = [
+    { id: 'this', name: 'This tier', amount: '$10 - $19.99', items: thisTierItems },
+    { id: 'and', name: '& tier', amount: '$20 - $49.99', items: [...thisTierItems, 'drawstring-pouch'] },
+    { id: 'that', name: 'That tier', amount: '> $50', items: null },
+];
 ---
 
-<style>
-    .goods-hero {
-        text-align: center;
-    }
-
-    .goods-list {
-        display: grid;
-        gap: 1.5rem;
-        list-style: none;
-        margin: 2rem auto 0;
-        max-width: 48rem;
-        padding: 0;
-    }
-
-    .goods-item {
-        display: grid;
-        gap: 0.75rem;
-    }
-
-    .goods-item img {
-        border-radius: 0.5rem;
-        max-width: 100%;
-    }
-
-    @media (max-width: 700px) {
-
-        .timeline-hero {
-            margin-bottom: 48px;
-        }
-    }
-</style>
-<section id="goods" class="goods-section">
-    <div class="goods-hero">
-        <h2 id="goods-title">Goods</h2>
-        {goodsItems.length === 0 ? (
-            <p>Coming Soon</p>
-        ) : (
-            <ul class="goods-list">
-                {goodsItems.map((item) => (
-                    <li class="goods-item">
-                        {item.data.image && (
-                            <img src={item.data.image} alt={item.data.name} loading="lazy" />
-                        )}
-                        <h3>{item.data.name}</h3>
-                        {item.data.description && <p>{item.data.description}</p>}
-                        {item.data.link && (
-                            <a class="static-glitch" href={item.data.link}>Learn more</a>
-                        )}
-                    </li>
-                ))}
-            </ul>
-        )}
+<section id="goods" class="goods-section" aria-labelledby="goods-title">
+    <div class="hero goods-hero">
+        <h2 class="mix-title" id="goods-title">
+            <span class="title-ko" lang="ko" aria-hidden="true">기부굿즈</span>
+            <span class="title-en"><span>Donation Goods</span></span>
+        </h2>
+        <div class="goods-content">
+            <p class="description">
+                All proceeds from this Donation Drive will be used for  <a href="#goals" class="link">STRAY KIDS SG fan projects</a>! <br class="line-break-lg line-break-md"/>
+                As thanks for contributing to the donation project, donors will receive gifts in accordance to their donation tier.
+            </p>
+            <p class="description">*Designs may differ slightly in final product</p>
+            <a class="link-cta static-glitch" target="_blank" rel="nofollow" href="https://bit.ly/skzsgdd">Donate Here</a>
+            <p class="description">
+                from now until 30 January 2027, 3:25PM
+            </p>
+            <hr>
+            <h3 class="goods-tiers-title">Donation Tiers</h3>
+            {goodsItems.length > 0 && (
+                <div class="goods-tiers">
+                    <div class="goods-tabs" role="tablist" aria-label="Donation tiers" hidden>
+                        {goodsTiers.map((tier) => (
+                            <button
+                                id={'goods-tab-' + tier.id}
+                                class="goods-tab link-cta"
+                                type="button"
+                                role="tab"
+                                aria-controls={'goods-panel-' + tier.id}
+                            >
+                                {tier.name}
+                            </button>
+                        ))}
+                    </div>
+                    {goodsTiers.map((tier) => (
+                        <div id={'goods-panel-' + tier.id} class="goods-tier">
+                            <p class="goods-amount">Donated amount: {tier.amount}</p>
+                            <p class="description">
+                                Additionally, all donors will be able to submit a handwritten message for the RUN IT SG VCR <br class="line-break-lg line-break-md">
+                                and a one liner message for the RUN IT SG message book*.<br>
+* Subject to vetting and minor edits from admins.
+                            </p>
+                            
+                            <ul class="goods-list" role="list">
+                                {goodsItems.filter(({ id }) => !tier.items || tier.items.includes(id)).map((data) => (
+                                    <li class="goods-item" data-goods-id={data.id}>
+                                        <div class="goods-media">
+                                            {!data.image ? (
+                                                <span class="goods-placeholder">Photo coming soon</span>
+                                            ) : typeof data.image === 'string' ? (
+                                                <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
+                                            ) : (
+                                                <Image
+                                                    src={data.image}
+                                                    alt={data.name}
+                                                    width={720}
+                                                    widths={[240, 480, 720]}
+                                                    sizes="(max-width: 767px) 40vw, (max-width: 1023px) 27vw, 240px"
+                                                    format="webp"
+                                                />
+                                            )}
+                                        </div>
+                                        <h5>{data.name}</h5>
+                                        {data.dimensions && <p class="goods-dimensions">{data.dimensions}</p>}
+                                        {data.description && <p class="description">{data.description}</p>}
+                                        {data.link && (
+                                            <a class="link-cta static-glitch" href={data.link}>Learn more</a>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
+                </div>
+            )}
+        </div>
     </div>
 </section>
+
+<script>
+    const tablist = document.querySelector<HTMLElement>('#goods .goods-tabs');
+    const tabs = Array.from(tablist?.querySelectorAll<HTMLButtonElement>('.goods-tab') ?? []);
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? ''));
+
+    function selectTab(index: number) {
+        tabs.forEach((tab, tabIndex) => {
+            const active = index === tabIndex;
+            tab.setAttribute('aria-selected', String(active));
+            tab.tabIndex = active ? 0 : -1;
+            const panel = panels[tabIndex];
+            if (panel) {
+                panel.hidden = !active;
+            }
+        });
+    }
+
+    if (tablist && tabs.length && panels.every((panel) => panel !== null)) {
+        panels.forEach((panel, index) => {
+            if (panel) {
+                panel.setAttribute('role', 'tabpanel');
+                panel.setAttribute('aria-labelledby', tabs[index].id);
+                panel.tabIndex = 0;
+            }
+        });
+
+        tabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => selectTab(index));
+            tab.addEventListener('keydown', (event) => {
+                let next: number;
+                switch (event.key) {
+                    case 'ArrowLeft': next = (index - 1 + tabs.length) % tabs.length; break;
+                    case 'ArrowRight': next = (index + 1) % tabs.length; break;
+                    case 'Home': next = 0; break;
+                    case 'End': next = tabs.length - 1; break;
+                    default: return;
+                }
+                event.preventDefault();
+                selectTab(next);
+                tabs[next].focus();
+            });
+        });
+
+        selectTab(0);
+        tablist.hidden = false;
+    }
+</script>

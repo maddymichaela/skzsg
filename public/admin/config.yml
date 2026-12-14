@@ -127,6 +127,12 @@ collections:
         widget: string
         required: false
         default: Learn more
+      - label: Keep Link Visible After Event Ends
+        name: keepLinkAfterEnd
+        widget: boolean
+        required: false
+        default: false
+        hint: "Turn this on for reveal or reference links. Leave it off for polls and submissions that close."
       - label: Sort Order
         name: order
         widget: number
@@ -136,11 +142,16 @@ collections:
 
   - name: goods
     label: Goods
+    label_singular: Good
     folder: src/content/goods
+    media_folder: /src/assets/goods
+    public_folder: ../../assets/goods
     create: true
     extension: json
     format: json
-    slug: "{{slug}}"
+    identifier_field: name
+    sortable_fields: [order, name]
+    summary: "{{name}}"
     fields:
       - label: Name
         name: name
@@ -148,6 +159,10 @@ collections:
       - label: Image
         name: image
         widget: image
+        required: false
+      - label: Dimensions / Reveal Status
+        name: dimensions
+        widget: string
         required: false
       - label: Description
         name: description
@@ -157,6 +172,12 @@ collections:
         name: link
         widget: string
         required: false
+      - label: Sort Order
+        name: order
+        widget: number
+        value_type: int
+        min: 1
+        default: 1
       - label: Available
         name: available
         widget: boolean

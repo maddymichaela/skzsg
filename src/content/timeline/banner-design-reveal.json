@@ -5,5 +5,6 @@
   "endDate": "2026-10-31T20:01:00.000+08:00",
   "link": "https://x.com/SKZ_SG/status/2116500778492088457",
   "linkLabel": "Learn More",
-  "order": 8
+  "order": 8,
+  "keepLinkAfterEnd": true
 }
