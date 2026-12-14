@@ -28,6 +28,12 @@ const pageTitle = site?.data.pageTitle ?? 'Stray Kids Singapore Run It';
 		<slot />
 		<Footer />
 		<script>
+			document.addEventListener('contextmenu', (event) => {
+				if (event.target instanceof HTMLImageElement && event.target.hasAttribute('data-protect-image')) {
+					event.preventDefault();
+				}
+			});
+
 			const revealSections = Array.from(document.querySelectorAll('section:not(.countdown-shell)'));
 			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

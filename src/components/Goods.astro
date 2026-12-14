@@ -78,11 +78,13 @@ const goodsTiers = [
                                             {!data.image ? (
                                                 <span class="goods-placeholder">Photo coming soon</span>
                                             ) : typeof data.image === 'string' ? (
-                                                <img src={data.image} alt={data.name} loading="lazy" decoding="async" />
+                                                <img src={data.image} alt={data.name} loading="lazy" decoding="async" draggable="false" data-protect-image />
                                             ) : (
                                                 <Image
                                                     src={data.image}
                                                     alt={data.name}
+                                                    draggable="false"
+                                                    data-protect-image
                                                     width={720}
                                                     widths={[240, 480, 720]}
                                                     sizes="(max-width: 767px) 40vw, (max-width: 1023px) 27vw, 240px"
