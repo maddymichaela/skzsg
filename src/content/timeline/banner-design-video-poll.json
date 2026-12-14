@@ -1,10 +1,10 @@
 {
   "title": "Banner Design Poll",
-  "dateLabel": "17 - 31 October",
+  "dateLabel": "17 - 31 October 2026",
   "startDate": "2026-10-17T15:25:00.000+08:00",
   "endDate": "2026-10-31T15:25:00.000+08:00",
-  "order": 6,
+  "detail": "Vote for your Top 2 banner designs!",
   "link": "https://bit.ly/skzsgb3",
   "linkLabel": "Vote Now!",
-  "detail": "Vote for your Top 2 banner designs!"
+  "order": 6
 }
