@@ -53,6 +53,11 @@
     fill-opacity: 0.5;
 }
 
+.banner-hero p.description {
+    text-align: center;
+    margin-top: 2rem;
+}
+
 @media (max-width: 1023px) {
     #banner-design {
         padding-inline: 1rem;
