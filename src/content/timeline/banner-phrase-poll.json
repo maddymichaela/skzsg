@@ -1,10 +1,10 @@
 {
   "title": "Banner Phrase Poll",
-  "dateLabel": "5 - 12 September",
-  "detail": "Vote for your top two banner phrases!",
+  "dateLabel": "5 - 12 September 2026",
   "startDate": "2026-09-05T15:25:00.000+08:00",
   "endDate": "2026-09-12T15:25:00.000+08:00",
-  "order": 3,
+  "detail": "Vote for your top two banner phrases!",
   "link": "https://bit.ly/skzsgb2",
-  "linkLabel": "Vote Now"
+  "linkLabel": "Vote Now",
+  "order": 3
 }
