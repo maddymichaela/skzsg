@@ -1,6 +1,6 @@
 {
   "name": "T-Shirt",
-  "image": "../../assets/goods/t-shirt-unrevealed.png",
-  "dimensions": "To be revealed",
+  "image": "../../assets/goods/t-shirt.png",
+  "dimensions": "[Boxy Oversized Fit]",
   "order": 9
 }
